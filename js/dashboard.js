@@ -33,7 +33,7 @@ import {
     renderGroupAccounting,
     openGroupExpenseEditor,
     getGroupAccountingSummary
-} from "./group-accounting.js";
+} from "./group-accounting.js?v=2";
 
 import {
     initCalendar,
