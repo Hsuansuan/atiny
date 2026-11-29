@@ -35,6 +35,15 @@ import {
     getGroupAccountingSummary
 } from "./group-accounting.js";
 
+import {
+    initCalendar,
+    renderCalendar,
+    openCalendarEditor,
+    startCalendarListeners,
+    stopCalendarListeners,
+    getCalendarSummary
+} from "./calendar.js";
+
 
 // ==========================================
 // 全站狀態
@@ -590,6 +599,9 @@ function renderHome() {
     const groupSummary =
         getGroupAccountingSummary();
 
+    const calendarSummary =
+        getCalendarSummary(currentMode);
+
     summaryData.forEach(item => {
 
         const card = document.createElement("div");
@@ -692,6 +704,30 @@ function renderHome() {
                     });
 
             note = "團體帳本結餘";
+
+        }
+
+        // 個人及團體近期行程
+
+        if (
+
+            calendarSummary &&
+
+            (
+
+                (isPersonal && item.label === "近期行程")
+
+                ||
+
+                (!isPersonal && item.label === "共同活動")
+
+            )
+
+        ) {
+
+            value = calendarSummary.count + " 項";
+
+            note = "未來 7 天的活動";
 
         }
 
@@ -800,8 +836,8 @@ function setMode(mode) {
     }
 
     renderHome();
-
     renderAccountingTab();
+    renderCalendar();
 
 }
 
@@ -967,6 +1003,7 @@ document
 
     });
 
+
 document
     .querySelectorAll("[data-target]")
     .forEach(button => {
@@ -976,9 +1013,17 @@ document
             navigateTo(button.dataset.target);
 
             if (
-                button.dataset.target === "accounting" &&
-                button.classList.contains("quick-button")
+                !button.classList.contains("quick-button")
             ) {
+
+                return;
+
+            }
+
+
+            // 快捷新增帳目
+
+            if (button.dataset.target === "accounting") {
 
                 accountingTab = "records";
 
@@ -996,9 +1041,21 @@ document
 
             }
 
+
+            // 快捷新增行程
+
+            if (button.dataset.target === "calendar") {
+
+                renderCalendar();
+
+                openCalendarEditor();
+
+            }
+
         });
 
     });
+
 
 document
     .querySelectorAll("[data-mode]")
@@ -1071,6 +1128,7 @@ document
 onAuthStateChanged(auth, user => {
     stopFriendsListener();
     stopGroupAccounting();
+    stopCalendarListeners();
 
     if (unsubscribeProfile) {
 
@@ -1142,6 +1200,7 @@ onAuthStateChanged(auth, user => {
                 navigateTo("home");
                 startFriendsListener(user.uid);
                 startGroupAccounting(user.uid);
+                startCalendarListeners(user.uid);
                 firstLoad = false;
             }
 
@@ -1264,6 +1323,30 @@ initGroupAccounting({
 document.addEventListener(
 
     "atiny:group-updated",
+
+    () => {
+
+        renderHome();
+
+    }
+
+);
+
+// ==========================================
+// 初始化行事曆
+// ==========================================
+
+initCalendar({
+
+    getMode: () => currentMode,
+
+    getProfile: () => currentProfile
+
+});
+
+document.addEventListener(
+
+    "atiny:calendar-updated",
 
     () => {
 

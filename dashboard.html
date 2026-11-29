@@ -16,6 +16,9 @@
     <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="css/accounting.css">
     <link rel="stylesheet" href="css/group-accounting.css">
+    <link rel="stylesheet" href="css/settlement.css">
+    <link rel="stylesheet" href="css/statistics.css">
+    <link rel="stylesheet" href="css/calendar.css">
 
 </head>
 
@@ -548,9 +551,12 @@
 
             <!-- 行事曆 -->
 
+            
+            <!-- 個人及團體行事曆 -->
+
             <section id="page-calendar"
-                     class="page-section"
-                     hidden>
+                    class="page-section"
+                    hidden>
 
                 <div class="content-card">
 
@@ -560,24 +566,22 @@
                             個人行事曆
                         </h3>
 
+                        <button type="button"
+                                id="addCalendarEvent"
+                                class="primary-button">
+                            ＋ 新增活動
+                        </button>
+
                     </div>
 
-                    <div class="empty-state">
-
-                        <span class="empty-icon"
-                              data-icon="calendar"></span>
-
-                        <p>行事曆功能尚待製作</p>
-
-                        <small>
-                            支援個人及共同活動
-                        </small>
-
+                    <div id="calendarRoot"
+                        class="calendar-root">
                     </div>
 
                 </div>
 
             </section>
+
 
 
             <!-- 周邊管理 -->

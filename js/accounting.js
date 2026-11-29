@@ -15,6 +15,11 @@ import {
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
+import {
+    renderAccountingStatistics,
+    getStatisticsAnchor
+} from "./statistics.js";
+
 
 // ==========================================
 // 基礎設定
@@ -718,147 +723,69 @@ function renderRecords() {
 // 分類統計
 // ==========================================
 
+
 function renderStatistics() {
 
     const container = $("expenseStatistics");
 
-    const message = $("expenseListMessage");
-
-    container.replaceChildren();
-
-    message.textContent = "";
-
-    message.className = "auth-message";
+    if (!container) return;
 
     if (dataStatus !== "ready") {
 
+        container.replaceChildren();
+
+        const message = document.createElement("p");
+
+        message.className = "statistics-empty";
+
         message.textContent =
+
             dataStatus === "error"
 
-                ? dataError
+                ? "統計資料讀取失敗"
 
                 : "正在讀取統計資料...";
 
-        if (dataStatus === "error") {
-            message.classList.add("error");
+        container.appendChild(message);
+
+        return;
+
+    }
+
+    const selectedPeriod =
+
+        $("expensePeriod").value;
+
+    const selectedMonth =
+
+        $("expenseCustomMonth").value;
+
+    renderAccountingStatistics(
+
+        container,
+
+        {
+
+            mode: "personal",
+
+            records: getPeriodRecords(),
+
+            allRecords: records,
+
+            anchorMonth: getStatisticsAnchor(
+
+                selectedPeriod,
+
+                selectedMonth
+
+            )
+
         }
 
-        return;
-
-    }
-
-    const expenses = getPeriodRecords().filter(
-        record => record.type === "expense"
     );
-
-    const totals = calculateTotals(expenses);
-
-    container.appendChild(
-
-        makeElement(
-            "h3",
-            "",
-            "消費分類統計"
-        )
-
-    );
-
-    if (!expenses.length) {
-
-        container.appendChild(
-
-            makeElement(
-                "p",
-                "auth-message",
-                "目前沒有支出資料"
-            )
-
-        );
-
-        return;
-
-    }
-
-    const categories = new Map();
-
-    expenses.forEach(record => {
-
-        categories.set(
-
-            record.category,
-
-            (categories.get(record.category) || 0) +
-            record.amountTwdCents
-
-        );
-
-    });
-
-    const sorted = [...categories.entries()]
-
-        .sort((a, b) => b[1] - a[1]);
-
-    sorted.forEach(([category, amount]) => {
-
-        const percent = totals.expense
-
-            ? amount / totals.expense * 100
-
-            : 0;
-
-        const row = makeElement(
-            "div",
-            "stat-row"
-        );
-
-        const label = makeElement(
-            "div",
-            "stat-label"
-        );
-
-        label.append(
-
-            makeElement("span", "", category),
-
-            makeElement(
-                "strong",
-                "",
-                formatMoney(amount)
-            )
-
-        );
-
-        const track = makeElement(
-            "div",
-            "stat-track"
-        );
-
-        const bar = makeElement(
-            "div",
-            "stat-bar"
-        );
-
-        bar.style.width = `${percent}%`;
-
-        track.appendChild(bar);
-
-        const percentage = makeElement(
-
-            "p",
-
-            "stat-percent",
-
-            `${percent.toFixed(1)}%`
-
-        );
-
-        row.append(label, track, percentage);
-
-        container.appendChild(row);
-
-    });
 
 }
+
 
 
 // ==========================================

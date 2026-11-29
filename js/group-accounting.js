@@ -17,6 +17,20 @@ import {
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
+import {
+    initSettlement,
+    startSettlementListener,
+    stopSettlementListener,
+    getSettlementAdjustments,
+    isSettlementReady,
+    renderSettlementSection
+} from "./settlement.js";
+
+import {
+    renderAccountingStatistics,
+    getStatisticsAnchor
+} from "./statistics.js";
+
 
 // ==========================================
 // 基礎設定
@@ -761,6 +775,7 @@ function totalsFor(list) {
 // 計算團體成員結餘
 // ==========================================
 
+
 export function getGroupBalances() {
 
     const balances = new Map();
@@ -771,14 +786,19 @@ export function getGroupBalances() {
 
     });
 
+
+    // ======================================
+    // 計算團體收入及支出
+    // ======================================
+
     groupRecords.forEach(record => {
 
-        // 支出：實際付款 - 應分攤金額
-        // 收入：應分配收入 - 實際收到收入
+        const direction =
+            record.type === "expense"
 
-        const direction = record.type === "expense"
-            ? 1
-            : -1;
+                ? 1
+
+                : -1;
 
         Object.entries(record.payers)
             .forEach(([uid, cents]) => {
@@ -788,6 +808,7 @@ export function getGroupBalances() {
                     uid,
 
                     (balances.get(uid) || 0) +
+
                     cents * direction
 
                 );
@@ -802,6 +823,7 @@ export function getGroupBalances() {
                     uid,
 
                     (balances.get(uid) || 0) -
+
                     cents * direction
 
                 );
@@ -810,10 +832,32 @@ export function getGroupBalances() {
 
     });
 
+
+    // ======================================
+    // 加入已確認的還款紀錄
+    // ======================================
+
+    const adjustments =
+        getSettlementAdjustments();
+
+    Object.entries(adjustments)
+        .forEach(([uid, cents]) => {
+
+            balances.set(
+
+                uid,
+
+                (balances.get(uid) || 0) +
+
+                cents
+
+            );
+
+        });
+
     return Object.fromEntries(balances);
 
 }
-
 
 // ==========================================
 // 首頁資料連動
@@ -822,8 +866,11 @@ export function getGroupBalances() {
 export function getGroupAccountingSummary() {
 
     if (
+
         dataStatus !== "ready" ||
+
         activeUid !== auth.currentUser?.uid
+
     ) {
 
         return null;
@@ -833,12 +880,23 @@ export function getGroupAccountingSummary() {
     const monthly = groupRecords.filter(
 
         record => record.date.startsWith(
+
             today().slice(0, 7) + "-"
+
         )
 
     );
 
     const totals = totalsFor(monthly);
+
+    // 還款資料尚未完成讀取時，
+    // 暫不提供可能不完整的結餘。
+
+    if (!isSettlementReady()) {
+
+        return null;
+
+    }
 
     const balances = getGroupBalances();
 
@@ -859,7 +917,6 @@ export function getGroupAccountingSummary() {
     };
 
 }
-
 
 // ==========================================
 // 團體記帳頁面
@@ -1309,23 +1366,19 @@ function renderBalances(root) {
         "group-balance-card"
     );
 
-    card.append(
+    card.appendChild(
 
-        element("h3", "", "成員結餘"),
-
-        element(
-
-            "p",
-
-            "group-payment-message",
-
-            "結餘包含所有歷史帳目，不受月份篩選影響。"
-
-        )
+        element("h3", "", "成員結餘")
 
     );
 
+
+    // 取得所有成員結餘
+
     const balances = getGroupBalances();
+
+
+    // 顯示每位成員
 
     Object.entries(balances)
         .forEach(([uid, cents]) => {
@@ -1364,9 +1417,13 @@ function renderBalances(root) {
             );
 
             row.append(
+
                 memberAvatar(uid),
+
                 name,
+
                 amount
+
             );
 
             card.appendChild(row);
@@ -1375,146 +1432,48 @@ function renderBalances(root) {
 
     root.appendChild(card);
 
-    const settlement = element(
-        "div",
-        "group-balance-card"
-    );
-
-    settlement.append(
-
-        element(
-            "h3",
-            "",
-            "建議轉帳方式"
-        ),
-
-        element(
-
-            "p",
-
-            "group-payment-message",
-
-            "最少轉帳次數及還款確認功能將於 STEP 18 加入。"
-
-        )
-
-    );
-
-    root.appendChild(settlement);
-
 }
+
 
 
 // ==========================================
 // 分類統計
 // ==========================================
 
+
 function renderStatistics(root) {
 
-    const card = element(
-        "div",
-        "group-balance-card"
-    );
+    const container = document.createElement("div");
 
-    card.appendChild(
+    container.className = "group-statistics-content";
 
-        element("h3", "", "團體消費分類")
+    root.appendChild(container);
 
-    );
+    renderAccountingStatistics(
 
-    const list = filteredRecords().filter(
+        container,
 
-        record => record.type === "expense"
+        {
 
-    );
+            mode: "group",
 
-    const categories = new Map();
+            records: filteredRecords(),
 
-    list.forEach(record => {
+            allRecords: groupRecords,
 
-        categories.set(
+            friends: getFriends(),
 
-            record.category,
+            anchorMonth: getStatisticsAnchor(
 
-            (categories.get(record.category) || 0) +
-            record.amountTwdCents
+                period,
 
-        );
+                customMonth
 
-    });
-
-    const total = totalsFor(list).expense;
-
-    if (!total) {
-
-        card.appendChild(
-
-            element(
-                "p",
-                "auth-message",
-                "目前沒有支出資料"
             )
 
-        );
+        }
 
-    }
-
-    [...categories.entries()]
-
-        .sort((a, b) => b[1] - a[1])
-
-        .forEach(([category, cents]) => {
-
-            const percent = cents / total * 100;
-
-            const row = element("div", "stat-row");
-
-            const label = element(
-                "div",
-                "stat-label"
-            );
-
-            label.append(
-
-                element("span", "", category),
-
-                element("strong", "", money(cents))
-
-            );
-
-            const track = element(
-                "div",
-                "stat-track"
-            );
-
-            const bar = element(
-                "div",
-                "stat-bar"
-            );
-
-            bar.style.width = percent + "%";
-
-            track.appendChild(bar);
-
-            row.append(
-
-                label,
-
-                track,
-
-                element(
-                    "p",
-                    "stat-percent",
-                    percent.toFixed(1) + "%"
-                )
-
-            );
-
-            card.appendChild(row);
-
-        });
-
-    root.appendChild(card);
+    );
 
 }
 
@@ -3237,6 +3196,8 @@ export function startGroupAccounting(uid) {
 
     dataStatus = "loading";
 
+    startSettlementListener(uid);
+
     renderGroupAccounting(currentTab);
 
     unsubscribe = onSnapshot(
@@ -3297,6 +3258,7 @@ export function startGroupAccounting(uid) {
 }
 
 export function stopGroupAccounting() {
+    stopSettlementListener();
 
     if (unsubscribe) {
 
@@ -3358,6 +3320,32 @@ export function initGroupAccounting(options = {}) {
     customMonth = today().slice(0, 7);
 
     createDialogs();
+
+    // 初始化最少轉帳及還款功能
+
+    initSettlement({
+
+        getBalances: () => getGroupBalances(),
+
+        isGroupReady: () =>
+
+            dataStatus === "ready" &&
+
+            activeUid === auth.currentUser?.uid,
+
+        onUpdate: () => {
+
+            if (getMode() === "group") {
+
+                renderGroupAccounting(currentTab);
+
+            }
+
+            notifyUpdated();
+
+        }
+
+    });
 
     $("groupAmount").oninput = event => {
 

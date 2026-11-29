@@ -1,0 +1,712 @@
+
+/* ==========================================
+   STEP 20 行事曆
+========================================== */
+
+.calendar-root {
+    min-width: 0;
+    width: 100%;
+    padding-top: 18px;
+}
+
+.calendar-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+}
+
+.calendar-panel {
+    min-width: 0;
+    padding: 22px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+
+/* ==========================================
+   年月切換
+========================================== */
+
+.calendar-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.calendar-month-title {
+    flex: 1;
+
+    text-align: center;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.calendar-nav-button,
+.calendar-today-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 40px;
+    padding: 8px 14px;
+
+    background: var(--surface);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    font: inherit;
+    cursor: pointer;
+}
+
+.calendar-nav-button {
+    width: 40px;
+    padding: 0;
+    font-size: 24px;
+}
+
+.calendar-today-button {
+    font-size: 13px;
+}
+
+.calendar-nav-button:hover,
+.calendar-today-button:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+}
+
+
+/* ==========================================
+   星期及日期格
+========================================== */
+
+.calendar-weekdays,
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.calendar-weekdays {
+    margin-bottom: 10px;
+}
+
+.calendar-weekday {
+    padding: 8px 0;
+
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.calendar-weekday.weekend {
+    color: #BA8396;
+}
+
+.calendar-day {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+    min-height: 92px;
+
+    padding: 10px;
+
+    background: var(--background);
+    color: var(--text-primary);
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    font: inherit;
+    cursor: pointer;
+    text-align: left;
+}
+
+.calendar-day:hover {
+    border-color: var(--accent);
+}
+
+.calendar-day.other-month {
+    opacity: 0.45;
+}
+
+.calendar-day.selected {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+}
+
+.calendar-day-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+    height: 27px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    border-radius: 50%;
+}
+
+.calendar-day.today .calendar-day-number {
+    background: var(--accent);
+    color: var(--accent-text);
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   月曆活動色點及活動名稱
+========================================== */
+
+.calendar-day-events {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+    width: 100%;
+
+    margin-top: 6px;
+}
+
+.calendar-mini-event {
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+    min-width: 0;
+
+    padding: 4px 5px;
+
+    background: var(--event-soft);
+    border-radius: 5px;
+}
+
+.calendar-event-dot {
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    background: var(--event-color);
+    border-radius: 50%;
+}
+
+.calendar-mini-name {
+    font-size: 11px;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.calendar-more-events {
+    color: var(--text-secondary);
+    font-size: 10px;
+}
+
+
+/* ==========================================
+   每日活動清單
+========================================== */
+
+.calendar-agenda-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.calendar-agenda-heading h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.calendar-agenda-count {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.calendar-agenda {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.calendar-event-card {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+    width: 100%;
+
+    padding: 16px;
+
+    background: var(--surface);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    font: inherit;
+    text-align: left;
+
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.calendar-event-card::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+
+    width: 4px;
+
+    background: var(--event-color);
+    border-radius: 4px;
+}
+
+.calendar-event-card:hover {
+    border-color: var(--event-color);
+}
+
+.calendar-event-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+    height: 45px;
+
+    flex-shrink: 0;
+
+    background: var(--event-soft);
+    border-radius: 11px;
+
+    font-size: 23px;
+}
+
+.calendar-event-info {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.calendar-event-name {
+    font-weight: 600;
+    font-size: 14px;
+
+    overflow-wrap: anywhere;
+}
+
+.calendar-event-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+}
+
+.calendar-event-chevron {
+    color: var(--text-secondary);
+    font-size: 21px;
+}
+
+.calendar-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+    padding: 42px 15px;
+
+    background: var(--background);
+    border-radius: 13px;
+
+    text-align: center;
+    color: var(--text-secondary);
+
+    font-size: 13px;
+}
+
+.calendar-empty-icon {
+    font-size: 32px;
+}
+
+
+/* ==========================================
+   新增及編輯活動視窗
+========================================== */
+
+.calendar-dialog {
+    width: min(560px, calc(100% - 32px));
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.calendar-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.calendar-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+    min-width: 0;
+}
+
+.calendar-field > label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.calendar-field input,
+.calendar-field select,
+.calendar-field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 10px 12px;
+
+    background: var(--surface);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    font: inherit;
+    font-size: 16px;
+}
+
+.calendar-field textarea {
+    resize: vertical;
+}
+
+.calendar-field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.calendar-checkbox {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 13px;
+
+    background: var(--background);
+    border-radius: 10px;
+
+    font-size: 14px;
+}
+
+.calendar-checkbox input {
+    width: 19px;
+    height: 19px;
+
+    accent-color: var(--accent);
+}
+
+
+/* ==========================================
+   Emoji 選擇器
+========================================== */
+
+.calendar-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+
+    gap: 7px;
+    padding: 12px;
+
+    background: var(--background);
+    border-radius: 12px;
+}
+
+.calendar-icon-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.calendar-icon-option.selected {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+}
+
+
+/* ==========================================
+   活動詳細內容
+========================================== */
+
+.calendar-detail-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+    padding: 16px 0 24px;
+
+    text-align: center;
+}
+
+.calendar-detail-header .calendar-event-icon {
+    width: 65px;
+    height: 65px;
+    font-size: 34px;
+}
+
+.calendar-detail-row {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr);
+
+    gap: 15px;
+    padding: 14px 0;
+
+    border-bottom: 1px solid var(--border);
+
+    font-size: 14px;
+}
+
+.calendar-detail-label {
+    color: var(--text-secondary);
+}
+
+.calendar-detail-value {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.calendar-detail-value a {
+    color: var(--accent-ink);
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   電腦、平板及手機 RWD
+========================================== */
+
+@media (min-width: 1450px) {
+
+    .calendar-layout {
+        grid-template-columns:
+            minmax(0, 1.8fr)
+            minmax(280px, 1fr);
+
+        align-items: start;
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .calendar-day {
+        min-height: 72px;
+        padding: 7px;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .calendar-root {
+        padding-top: 12px;
+    }
+
+    .calendar-layout {
+        gap: 15px;
+    }
+
+    .calendar-panel {
+        padding: 12px;
+        border-radius: 14px;
+    }
+
+    .calendar-toolbar {
+        gap: 6px;
+        margin-bottom: 14px;
+    }
+
+    .calendar-month-title {
+        font-size: 16px;
+    }
+
+    .calendar-nav-button {
+        width: 32px;
+        min-height: 34px;
+        font-size: 20px;
+    }
+
+    .calendar-today-button {
+        min-height: 34px;
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+
+    .calendar-weekdays,
+    .calendar-grid {
+        gap: 4px;
+    }
+
+    .calendar-day {
+        align-items: center;
+
+        min-height: 48px;
+        padding: 5px 2px;
+
+        border-radius: 8px;
+    }
+
+    .calendar-day-number {
+        width: 24px;
+        height: 24px;
+        font-size: 13px;
+    }
+
+    .calendar-day-events {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+
+        gap: 3px;
+        margin-top: 4px;
+    }
+
+    .calendar-mini-event {
+        padding: 0;
+        background: transparent;
+    }
+
+    .calendar-mini-name {
+        display: none;
+    }
+
+    .calendar-event-dot {
+        width: 6px;
+        height: 6px;
+    }
+
+    .calendar-more-events {
+        font-size: 9px;
+    }
+
+    .calendar-event-card {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .calendar-dialog {
+        width: 100%;
+    }
+
+    .calendar-icon-grid {
+        grid-template-columns:
+            repeat(6, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .calendar-panel {
+        padding: 9px;
+    }
+
+    .calendar-icon-grid {
+        grid-template-columns:
+            repeat(5, minmax(0, 1fr));
+    }
+
+    .calendar-field-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+/* ==========================================
+   行事曆標題及新增活動按鈕
+========================================== */
+
+#page-calendar .card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 12px;
+}
+
+/* 標題固定單行 */
+
+#calendarTitle {
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+/* 新增活動按鈕 */
+
+#addCalendarEvent {
+    width: auto;
+    flex: 0 0 auto;
+
+    padding: 12px 24px;
+
+    white-space: nowrap;
+}
+
+/* 手機版 */
+
+@media (max-width: 767px) {
+
+    #calendarTitle {
+        font-size: 16px;
+    }
+
+    #addCalendarEvent {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+
+}
