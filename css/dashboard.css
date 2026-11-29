@@ -1,0 +1,1749 @@
+
+/* ==========================================
+   梯子拉霸機
+   Dashboard 主要介面
+========================================== */
+
+:root {
+    --sidebar-width: 235px;
+    --mobile-nav-height: 70px;
+}
+
+.dashboard-page {
+    min-height: 100vh;
+    background: var(--background);
+}
+
+.dashboard-page svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   載入畫面
+========================================== */
+
+.loading-screen {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+    padding: 24px;
+    text-align: center;
+}
+
+.loading-heart {
+    font-size: 55px;
+    color: var(--accent);
+}
+
+.loading-screen p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.loading-screen button {
+    max-width: 220px;
+}
+
+
+/* ==========================================
+   整體版面
+========================================== */
+
+.app-layout {
+    min-height: 100vh;
+    width: 100%;
+}
+
+.main-content {
+    margin-left: var(--sidebar-width);
+    min-width: 0;
+    padding: 32px 40px;
+}
+
+
+/* ==========================================
+   側邊導覽列
+========================================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    width: var(--sidebar-width);
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+
+    padding: 28px 18px;
+
+    z-index: 100;
+    overflow-y: auto;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 40px;
+}
+
+.sidebar-logo {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: var(--accent-soft);
+    color: var(--accent-ink, var(--accent));
+
+    border-radius: 14px;
+    font-size: 30px;
+}
+
+.sidebar-brand h1 {
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+.sidebar-brand p {
+    color: var(--text-secondary);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.sidebar-label {
+    color: var(--text-secondary);
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    padding-left: 12px;
+    margin-bottom: 12px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-item {
+    width: 100%;
+    min-height: 49px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+    padding: 12px 14px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: transparent;
+    color: var(--text-secondary);
+
+    text-align: left;
+    font-size: 14px;
+}
+
+.nav-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.nav-item.active {
+    background: var(--accent-soft);
+    color: var(--accent-ink, var(--accent));
+
+    font-weight: 600;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 30px;
+}
+
+.sidebar-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    border-top: 1px solid var(--border);
+
+    padding: 20px 6px 12px;
+}
+
+.sidebar-profile-text {
+    min-width: 0;
+}
+
+.sidebar-profile-text strong {
+    display: block;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.sidebar-profile-text small {
+    color: var(--text-secondary);
+    font-size: 10px;
+}
+
+.logout-button {
+    color: var(--danger);
+}
+
+
+/* ==========================================
+   頭像
+========================================== */
+
+.user-avatar {
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--accent-soft);
+    color: var(--accent-ink, var(--accent));
+
+    font-weight: 600;
+
+    overflow: hidden;
+}
+
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.user-avatar.large {
+    width: 90px;
+    height: 90px;
+
+    font-size: 32px;
+}
+
+
+/* ==========================================
+   頂部區域
+========================================== */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 16px;
+
+    margin-bottom: 24px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text-secondary);
+}
+
+.topbar h2 {
+    font-size: 25px;
+    margin-top: 4px;
+}
+
+.header-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+
+    padding: 5px 15px 5px 5px;
+
+    color: var(--text-primary);
+
+    max-width: 45%;
+}
+
+.header-profile span {
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* ==========================================
+   模式切換
+========================================== */
+
+.mode-switcher {
+    display: flex;
+
+    width: 320px;
+    max-width: 100%;
+
+    padding: 5px;
+    margin-bottom: 24px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+
+    border-radius: 14px;
+}
+
+.mode-button {
+    flex: 1;
+
+    min-height: 44px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: transparent;
+    color: var(--text-secondary);
+
+    font-size: 14px;
+}
+
+.mode-button.active {
+    background: var(--accent);
+    color: var(--accent-text);
+
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   頁面內容
+========================================== */
+
+.page-section {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    min-width: 0;
+}
+
+
+/* ==========================================
+   歡迎區塊
+========================================== */
+
+.welcome-banner {
+    position: relative;
+
+    min-height: 190px;
+
+    padding: 32px;
+
+    background: var(--accent-soft);
+    border-radius: 22px;
+
+    overflow: hidden;
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-date {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.welcome-banner h2 {
+    font-size: clamp(23px, 3vw, 30px);
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.welcome-banner p {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.welcome-tag {
+    display: inline-block;
+
+    margin-top: 20px;
+    padding: 5px 12px;
+
+    background: var(--surface);
+    color: var(--accent-ink, var(--accent));
+
+    border-radius: 30px;
+
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.welcome-decoration {
+    position: absolute;
+
+    top: -75px;
+    right: -8px;
+
+    color: var(--accent);
+
+    font-size: 260px;
+    line-height: 1;
+
+    opacity: 0.12;
+
+    transform: rotate(-15deg);
+
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   資訊卡片
+========================================== */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+.summary-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    min-width: 0;
+
+    padding: 20px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.summary-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--accent-soft);
+    color: var(--accent-ink, var(--accent));
+
+    border-radius: 12px;
+}
+
+.summary-label {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.summary-value {
+    font-size: clamp(22px, 2.3vw, 27px);
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+.summary-note {
+    color: var(--text-secondary);
+    font-size: 10px;
+}
+
+
+/* ==========================================
+   內容卡片
+========================================== */
+
+.content-card {
+    min-width: 0;
+
+    padding: 24px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+.card-heading h3 {
+    font-size: 16px;
+}
+
+.link-button {
+    border: none;
+    background: transparent;
+
+    color: var(--accent-ink, var(--accent));
+
+    min-height: 44px;
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   快捷功能
+========================================== */
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+.quick-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    min-width: 0;
+    min-height: 76px;
+
+    padding: 12px;
+
+    background: var(--background);
+    border: 1px solid var(--border);
+
+    border-radius: 14px;
+
+    color: var(--text-primary);
+    font-size: 13px;
+}
+
+.quick-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 42px;
+
+    background: var(--accent-soft);
+    color: var(--accent-ink, var(--accent));
+
+    border-radius: 12px;
+}
+
+
+/* ==========================================
+   行程與待處理事項
+========================================== */
+
+.home-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 180px;
+    padding: 24px 10px;
+
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 56px;
+    height: 56px;
+
+    background: var(--accent-soft);
+    color: var(--accent-ink, var(--accent));
+
+    border-radius: 18px;
+}
+
+.empty-icon svg {
+    width: 27px;
+    height: 27px;
+}
+
+.empty-state p {
+    font-size: 14px;
+}
+
+.empty-state small {
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   記帳標籤
+========================================== */
+
+.feature-tabs {
+    display: flex;
+    gap: 8px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.feature-tab {
+    min-height: 44px;
+
+    padding: 8px 20px;
+
+    background: transparent;
+    color: var(--text-secondary);
+
+    border: none;
+    border-bottom: 3px solid transparent;
+
+    font-size: 14px;
+}
+
+.feature-tab.active {
+    color: var(--accent-ink, var(--accent));
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   個人中心
+========================================== */
+
+.profile-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr) minmax(0, 1.5fr);
+
+    align-items: start;
+    gap: 22px;
+}
+
+.profile-overview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 20px 0 28px;
+
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.profile-overview h2 {
+    font-size: 23px;
+    max-width: 100%;
+}
+
+.profile-overview p {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.profile-detail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 18px 0;
+
+    border-top: 1px solid var(--border);
+
+    font-size: 13px;
+}
+
+.profile-color {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#profileColorDot {
+    width: 23px;
+    height: 23px;
+
+    border-radius: 50%;
+    border: 1px solid var(--border);
+}
+
+.bias-detail {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.bias-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.bias-tag {
+    background: var(--accent-soft);
+    color: var(--accent-ink, var(--accent));
+
+    border-radius: 20px;
+    padding: 7px 12px;
+
+    font-size: 12px;
+}
+
+.profile-grid .secondary-button {
+    margin-top: 20px;
+}
+
+.profile-ranking {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.profile-rank-row {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    padding: 13px;
+
+    background: var(--background);
+    border: 1px solid transparent;
+    border-radius: 12px;
+}
+
+.profile-rank-row.is-bias {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.profile-rank-number {
+    min-width: 22px;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.profile-rank-name {
+    flex: 1;
+    min-width: 0;
+
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.profile-rank-heart {
+    color: var(--accent-ink, var(--accent));
+    font-size: 23px;
+}
+
+
+/* ==========================================
+   Footer
+========================================== */
+
+.dashboard-footer {
+    text-align: center;
+
+    padding: 32px 0 12px;
+
+    color: var(--text-secondary);
+
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+
+/* ==========================================
+   手機導覽列
+========================================== */
+
+.mobile-nav {
+    display: none;
+}
+
+
+/* ==========================================
+   滑鼠互動
+========================================== */
+
+@media (hover: hover) {
+
+    .nav-item:hover {
+        background: var(--accent-soft);
+    }
+
+    .quick-button:hover {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+    }
+
+    .link-button:hover {
+        text-decoration: underline;
+    }
+
+}
+
+
+/* ==========================================
+   大尺寸電腦
+========================================== */
+
+@media (min-width: 1440px) {
+
+    .main-content {
+        padding: 40px 55px;
+    }
+
+}
+
+
+/* ==========================================
+   小尺寸電腦
+========================================== */
+
+@media (min-width: 1024px)
+       and (max-width: 1199px) {
+
+    :root {
+        --sidebar-width: 205px;
+    }
+
+    .main-content {
+        padding: 26px;
+    }
+
+    .summary-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ==========================================
+   平板適配
+========================================== */
+
+@media (min-width: 768px)
+       and (max-width: 1023px) {
+
+    :root {
+        --sidebar-width: 76px;
+    }
+
+    .sidebar {
+        padding: 20px 10px;
+    }
+
+    .sidebar-brand {
+        justify-content: center;
+        margin-bottom: 30px;
+    }
+
+    .sidebar-brand-text,
+    .sidebar-label,
+    .sidebar .nav-label,
+    .sidebar-profile-text {
+        display: none;
+    }
+
+    .sidebar .nav-item {
+        justify-content: center;
+        padding: 14px;
+    }
+
+    .sidebar-profile {
+        justify-content: center;
+        padding: 15px 0;
+    }
+
+    .main-content {
+        padding: 24px;
+    }
+
+    .summary-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-button {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+}
+
+
+/* ==========================================
+   手機適配
+========================================== */
+
+@media (max-width: 767px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+
+        padding: 20px 16px
+            calc(
+                var(--mobile-nav-height) +
+                env(safe-area-inset-bottom) +
+                20px
+            );
+    }
+
+    .topbar {
+        margin-bottom: 18px;
+    }
+
+    .topbar h2 {
+        font-size: 22px;
+    }
+
+    .header-profile {
+        padding: 0;
+        background: transparent;
+        border: none;
+    }
+
+    .header-profile span {
+        display: none;
+    }
+
+    .mode-switcher {
+        width: 100%;
+        margin-bottom: 18px;
+    }
+
+    .page-section {
+        gap: 16px;
+    }
+
+    .welcome-banner {
+        padding: 24px 20px;
+        min-height: 175px;
+    }
+
+    .welcome-decoration {
+        font-size: 210px;
+        top: -30px;
+        right: -15px;
+    }
+
+    .summary-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+    .summary-card {
+        padding: 16px;
+        gap: 8px;
+    }
+
+    .summary-value {
+        font-size: 23px;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+    .home-detail-grid,
+    .profile-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .quick-grid {
+        gap: 8px;
+    }
+
+    .quick-button {
+        flex-direction: column;
+        gap: 8px;
+
+        padding: 10px 5px;
+        font-size: 12px;
+    }
+
+    .mobile-nav {
+        position: fixed;
+
+        left: 0;
+        right: 0;
+        bottom: 0;
+
+        display: grid;
+        grid-template-columns:
+            repeat(6, minmax(0, 1fr));
+
+        min-height: var(--mobile-nav-height);
+
+        padding: 7px 4px
+            calc(7px + env(safe-area-inset-bottom));
+
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+
+        z-index: 200;
+    }
+
+    .mobile-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        min-width: 0;
+        min-height: 48px;
+
+        gap: 5px;
+
+        border: none;
+        background: transparent;
+
+        color: var(--text-secondary);
+    }
+
+    .mobile-nav-item small {
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .mobile-nav-item.active {
+        color: var(--accent-ink, var(--accent));
+        font-weight: 700;
+    }
+
+    .mobile-nav-item.active span {
+        background: var(--accent-soft);
+        border-radius: 9px;
+        padding: 4px 10px;
+    }
+
+    .feature-tab {
+        flex: 1;
+        padding: 8px 10px;
+    }
+
+}
+
+
+/* ==========================================
+   小尺寸手機
+========================================== */
+
+@media (max-width: 360px) {
+
+    .main-content {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .summary-card {
+        padding: 12px;
+    }
+
+    .summary-value {
+        font-size: 20px;
+    }
+
+    .mobile-nav-item small {
+        font-size: 9px;
+    }
+
+}
+
+/* ==========================================
+   首頁隨機語錄版面調整
+========================================== */
+
+.welcome-banner {
+    min-height: 160px;
+}
+
+.welcome-banner h2 {
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+.welcome-tag {
+    margin-top: 18px;
+}
+
+@media (max-width: 767px) {
+
+    .welcome-banner {
+        min-height: 150px;
+    }
+
+    .welcome-banner h2 {
+        font-size: 22px;
+        line-height: 1.5;
+    }
+
+}
+
+
+/* ==========================================
+   STEP 14 個人中心編輯功能
+========================================== */
+
+.profile-dialog {
+    position: fixed;
+
+    inset: 0;
+    margin: auto;
+
+    width: min(540px, calc(100% - 32px));
+    max-height: 90vh;
+    max-height: 90dvh;
+
+    padding: 28px;
+
+    background: var(--surface);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border);
+    border-radius: 22px;
+
+    box-shadow: 0 20px 70px #00000020;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.profile-dialog::backdrop {
+    background: rgba(45, 40, 38, 0.4);
+    backdrop-filter: blur(3px);
+}
+
+.dialog-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.dialog-heading h2 {
+    font-size: 21px;
+}
+
+.dialog-close {
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 12px;
+
+    background: var(--surface-soft);
+    color: var(--text-primary);
+
+    font-size: 26px;
+}
+
+.dialog-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+
+    padding-top: 8px;
+}
+
+.profile-dialog .auth-message {
+    margin-top: 0;
+}
+
+.password-dialog {
+    max-width: 440px;
+}
+
+#editProfileButton {
+    margin-top: 20px;
+}
+
+#changePasswordButton {
+    margin-top: 10px;
+}
+
+#editMemberRanking .rank-button {
+    min-height: 40px;
+}
+
+#editColorValue {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+#editAvatarPreview {
+    margin-bottom: 8px;
+}
+
+body:has(dialog[open]) {
+    overflow: hidden;
+}
+
+
+/* ==========================================
+   手機版個人資料編輯視窗
+========================================== */
+
+@media (max-width: 767px) {
+
+    .profile-dialog {
+        width: 100%;
+        max-width: none;
+
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100dvh;
+
+        margin: 0;
+        border: none;
+        border-radius: 0;
+
+        padding:
+            calc(20px + env(safe-area-inset-top))
+            20px
+            calc(24px + env(safe-area-inset-bottom));
+    }
+
+    .dialog-heading {
+        position: sticky;
+        top: 0;
+
+        background: var(--surface);
+
+        padding-bottom: 12px;
+
+        z-index: 5;
+    }
+
+    .dialog-actions {
+        position: sticky;
+        bottom: 0;
+
+        padding: 12px 0;
+
+        background: var(--surface);
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .profile-dialog {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+}
+
+
+/* ==========================================
+   STEP 15 好友成員
+========================================== */
+
+.friends-overview .card-heading {
+    margin-bottom: 18px;
+}
+
+.friends-description {
+    color: var(--text-secondary);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-top: 5px;
+}
+
+.friends-count {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+
+    padding: 10px 16px;
+
+    background: var(--accent-soft);
+    color: var(--accent-ink, var(--accent));
+
+    border-radius: 14px;
+}
+
+.friends-count span {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.friends-count small {
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   搜尋好友
+========================================== */
+
+.friends-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-height: 48px;
+    padding: 0 14px;
+
+    background: var(--background);
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+}
+
+.friends-search-icon {
+    font-size: 24px;
+    color: var(--text-secondary);
+}
+
+.friends-search input {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+
+    border: none;
+    background: transparent;
+
+    color: var(--text-primary);
+    font-size: 16px;
+
+    outline: none;
+}
+
+.friends-search:focus-within {
+    border-color: var(--accent);
+    outline: 2px solid var(--accent-soft);
+}
+
+.friends-search input::placeholder {
+    color: var(--text-secondary);
+}
+
+
+/* ==========================================
+   好友卡片排列
+========================================== */
+
+.friends-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+    align-items: start;
+}
+
+.friend-card {
+    min-width: 0;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    overflow: hidden;
+}
+
+.friend-color-strip {
+    width: 100%;
+    height: 6px;
+
+    background: var(--friend-color);
+}
+
+.friend-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    padding: 20px;
+}
+
+
+/* ==========================================
+   好友個人資料
+========================================== */
+
+.friend-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.friend-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 62px;
+    height: 62px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--friend-soft);
+    color: var(--friend-ink);
+
+    font-size: 25px;
+    font-weight: 600;
+
+    overflow: hidden;
+}
+
+.friend-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.friend-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.friend-name-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.friend-name {
+    font-size: 17px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.friend-self {
+    background: var(--friend-soft);
+    color: var(--friend-ink);
+
+    padding: 3px 8px;
+    border-radius: 20px;
+
+    font-size: 10px;
+}
+
+.friend-color-info {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+
+    margin-top: 7px;
+}
+
+.friend-color-dot {
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+
+    background: var(--friend-color);
+
+    border: 1px solid #00000012;
+}
+
+
+/* ==========================================
+   好友自擔
+========================================== */
+
+.friend-bias-section {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.friend-section-label {
+    font-size: 11px;
+    letter-spacing: 1px;
+
+    color: var(--text-secondary);
+}
+
+.friend-bias-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.friend-bias-tag {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 10px;
+
+    background: var(--friend-soft);
+    color: var(--friend-ink);
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.friend-no-bias {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   展開完整排序按鈕
+========================================== */
+
+.friend-expand-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 44px;
+
+    padding: 10px 14px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: var(--surface);
+    color: var(--text-primary);
+
+    font-size: 12px;
+}
+
+.friend-expand-button[aria-expanded="true"] {
+    border-color: var(--friend-color);
+    background: var(--friend-soft);
+    color: var(--friend-ink);
+}
+
+
+/* ==========================================
+   八位成員完整排序
+========================================== */
+
+.friend-ranking {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.friend-ranking-row {
+    display: flex;
+    align-items: center;
+
+    min-height: 44px;
+
+    gap: 10px;
+    padding: 9px 12px;
+
+    background: var(--background);
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+}
+
+.friend-ranking-row.is-bias {
+    background: var(--friend-soft);
+    border-color: var(--friend-color);
+}
+
+.friend-rank-number {
+    min-width: 22px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.friend-member-name {
+    flex: 1;
+    min-width: 0;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.friend-rank-heart {
+    color: var(--text-secondary);
+    font-size: 22px;
+}
+
+.friend-ranking-row.is-bias .friend-rank-heart {
+    color: var(--friend-ink);
+}
+
+
+/* ==========================================
+   提示訊息
+========================================== */
+
+.friends-message {
+    text-align: center;
+
+    padding: 20px;
+
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.friends-message.error {
+    color: var(--danger);
+}
+
+
+/* ==========================================
+   滑鼠互動
+========================================== */
+
+@media (hover: hover) {
+
+    .friend-expand-button:hover {
+        background: var(--friend-soft);
+        border-color: var(--friend-color);
+    }
+
+}
+
+
+/* ==========================================
+   電腦及平板雙欄
+========================================== */
+
+@media (min-width: 768px)
+       and (max-width: 1279px) {
+
+    .friends-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 16px;
+    }
+
+}
+
+
+/* ==========================================
+   手機單欄
+========================================== */
+
+@media (max-width: 767px) {
+
+    .friends-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .friend-card-content {
+        padding: 18px;
+    }
+
+    .friend-avatar {
+        width: 54px;
+        height: 54px;
+        font-size: 23px;
+    }
+
+    .friend-name {
+        font-size: 16px;
+    }
+
+    .friend-expand-button {
+        min-height: 48px;
+    }
+
+    .friends-count {
+        padding: 8px 12px;
+    }
+
+}

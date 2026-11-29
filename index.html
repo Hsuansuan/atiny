@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F8F7F4">
+
+    <title>梯子拉霸機</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-container">
+
+        <!-- 網站標題 -->
+        <header class="auth-header">
+
+            <div class="brand-icon">♡</div>
+
+            <h1>梯子拉霸機</h1>
+
+            <p class="brand-subtitle">OUR ATINY SPACE</p>
+
+            <p class="brand-description">
+                屬於我們的追星小天地
+            </p>
+
+        </header>
+
+        <!-- 登入與註冊切換 -->
+        <nav class="auth-tabs">
+
+            <button id="loginTab"
+                    class="tab-button active"
+                    type="button">
+                登入
+            </button>
+
+            <button id="registerTab"
+                    class="tab-button"
+                    type="button">
+                建立帳號
+            </button>
+
+        </nav>
+
+        <!-- 登入表單 -->
+        <form id="loginForm" class="auth-form">
+
+            <div class="form-group">
+
+                <label for="loginNickname">綽號</label>
+
+                <input type="text"
+                       id="loginNickname"
+                       placeholder="請輸入綽號"
+                       autocomplete="username"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="loginPassword">密碼</label>
+
+                <div class="password-field">
+
+                    <input type="password"
+                           id="loginPassword"
+                           placeholder="請輸入密碼"
+                           autocomplete="current-password"
+                           required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            data-target="loginPassword">
+                        顯示
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button type="submit" class="primary-button">
+                登入
+            </button>
+
+        </form>
+
+        <!-- 註冊表單 -->
+        <form id="registerForm"
+              class="auth-form"
+              hidden>
+
+            <div class="form-group">
+
+                <label for="registerNickname">綽號</label>
+
+                <input type="text"
+                       id="registerNickname"
+                       placeholder="設定你的綽號"
+                       autocomplete="username"
+                       maxlength="30"
+                       required>
+
+                <small class="form-hint">
+                    綽號不可與其他使用者重複
+                </small>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="registerPassword">密碼</label>
+
+                <div class="password-field">
+
+                    <input type="password"
+                           id="registerPassword"
+                           placeholder="至少 6 個字元"
+                           autocomplete="new-password"
+                           minlength="6"
+                           required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            data-target="registerPassword">
+                        顯示
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="confirmPassword">確認密碼</label>
+
+                <div class="password-field">
+
+                    <input type="password"
+                           id="confirmPassword"
+                           placeholder="再次輸入密碼"
+                           autocomplete="new-password"
+                           minlength="6"
+                           required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            data-target="confirmPassword">
+                        顯示
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button type="submit" class="primary-button">
+                下一步：個人化設定
+            </button>
+
+        </form>
+
+        <!-- 個人化設定表單 -->
+        <form id="profileForm"
+              class="auth-form"
+              hidden>
+
+            <div class="section-heading">
+
+                <h2>個人化設定</h2>
+
+                <p>建立你的專屬個人檔案</p>
+
+            </div>
+
+            <!-- 個人頭像 -->
+            <div class="avatar-section">
+
+                <div id="avatarPreview"
+                     class="avatar-preview">
+                    ♡
+                </div>
+
+                <label for="avatarInput"
+                       class="secondary-button">
+                    上傳頭像
+                </label>
+
+                <input type="file"
+                       id="avatarInput"
+                       accept="image/jpeg,image/png,image/webp"
+                       hidden>
+
+                <button type="button"
+                        id="removeAvatar"
+                        class="text-button">
+                    移除頭像
+                </button>
+
+                <small class="form-hint">
+                    頭像為選填項目
+                </small>
+
+            </div>
+
+            <!-- 個人代表色 -->
+            <div class="form-group">
+
+                <label>選擇你的代表色</label>
+
+                <div id="colorPalette"
+                     class="color-palette">
+                </div>
+
+                <div class="custom-color">
+
+                    <label for="customColor">
+                        自訂顏色
+                    </label>
+
+                    <input type="color"
+                           id="customColor"
+                           value="#A58BC5">
+
+                    <span id="colorValue">
+                        #A58BC5
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- 自擔與成員排序 -->
+            <div class="form-group">
+
+                <label>ATEEZ 成員喜愛排序</label>
+
+                <small class="form-hint">
+                    使用上下箭頭調整排名，
+                    點擊愛心選擇自擔，可複選。
+                </small>
+
+                <div id="memberRanking"
+                     class="member-ranking">
+                </div>
+
+                <p id="biasSummary"
+                   class="bias-summary">
+                    尚未選擇自擔
+                </p>
+
+            </div>
+
+            <button type="submit" class="primary-button">
+                完成帳號建立
+            </button>
+
+            <button type="button"
+                    id="backToRegister"
+                    class="secondary-button">
+                返回上一步
+            </button>
+
+        </form>
+
+        <!-- 系統提示 -->
+        <p id="authMessage"
+           class="auth-message"
+           role="status"
+           aria-live="polite">
+        </p>
+
+        <footer class="auth-footer">
+            8 MAKES 1 TEAM ♡
+        </footer>
+
+    </main>
+
+    <script type="module" src="js/auth.js"></script>
+
+</body>
+</html>

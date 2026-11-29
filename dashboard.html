@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#F8F7F4">
+
+    <title>梯子拉霸機｜首頁</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/accounting.css">
+    <link rel="stylesheet" href="css/group-accounting.css">
+
+</head>
+
+<body class="dashboard-page">
+
+    <!-- 載入畫面 -->
+
+    <div id="loadingScreen" class="loading-screen">
+
+        <div class="loading-heart">♡</div>
+
+        <h2>梯子拉霸機</h2>
+
+        <p id="loadingMessage">
+            正在讀取個人資料...
+        </p>
+
+        <button id="retryButton"
+                class="secondary-button"
+                hidden>
+            重新載入
+        </button>
+
+        <button id="loadingLogout"
+                class="text-button"
+                hidden>
+            返回登入
+        </button>
+
+    </div>
+
+
+    <!-- 網站主架構 -->
+
+    <div id="app" class="app-layout" hidden>
+
+        <!-- 側邊導覽列 -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="sidebar-logo">♡</div>
+
+                <div class="sidebar-brand-text">
+
+                    <h1>梯子拉霸機</h1>
+
+                    <p>OUR ATINY SPACE</p>
+
+                </div>
+
+            </div>
+
+            <div class="sidebar-label">
+                MENU
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <button class="nav-item active"
+                        data-page="home">
+
+                    <span class="nav-icon"
+                          data-icon="home"></span>
+
+                    <span class="nav-label">首頁</span>
+
+                </button>
+
+                <button class="nav-item"
+                        data-page="accounting">
+
+                    <span class="nav-icon"
+                          data-icon="wallet"></span>
+
+                    <span class="nav-label">記帳管理</span>
+
+                </button>
+
+                <button class="nav-item"
+                        data-page="calendar">
+
+                    <span class="nav-icon"
+                          data-icon="calendar"></span>
+
+                    <span class="nav-label">行事曆</span>
+
+                </button>
+
+                <button class="nav-item"
+                        data-page="merchandise">
+
+                    <span class="nav-icon"
+                          data-icon="package"></span>
+
+                    <span class="nav-label">周邊管理</span>
+
+                </button>
+
+                <button class="nav-item"
+                        data-page="friends">
+
+                    <span class="nav-icon"
+                          data-icon="users"></span>
+
+                    <span class="nav-label">好友成員</span>
+
+                </button>
+
+                <button class="nav-item"
+                        data-page="profile">
+
+                    <span class="nav-icon"
+                          data-icon="settings"></span>
+
+                    <span class="nav-label">個人中心</span>
+
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-profile">
+
+                    <div id="sidebarAvatar"
+                         class="user-avatar"></div>
+
+                    <div class="sidebar-profile-text">
+
+                        <strong id="sidebarNickname"></strong>
+
+                        <small>ATINY ♡</small>
+
+                    </div>
+
+                </div>
+
+                <button id="logoutButton"
+                        class="nav-item logout-button">
+
+                    <span class="nav-icon"
+                          data-icon="logout"></span>
+
+                    <span class="nav-label">
+                        登出帳號
+                    </span>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- 主要內容 -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+
+                    <p class="eyebrow">
+                        OUR ATINY SPACE
+                    </p>
+
+                    <h2 id="pageTitle">
+                        首頁總覽
+                    </h2>
+
+                </div>
+
+                <button id="headerProfile"
+                        class="header-profile"
+                        aria-label="個人中心">
+
+                    <div id="headerAvatar"
+                         class="user-avatar"></div>
+
+                    <span id="headerNickname"></span>
+
+                </button>
+
+            </header>
+
+
+            <!-- 個人／團體模式切換 -->
+
+            <div id="modeSwitcher"
+                 class="mode-switcher">
+
+                <button class="mode-button active"
+                        data-mode="personal">
+
+                    個人模式
+
+                </button>
+
+                <button class="mode-button"
+                        data-mode="group">
+
+                    團體模式
+
+                </button>
+
+            </div>
+
+
+            <!-- 首頁 -->
+
+            <section id="page-home"
+                     class="page-section">
+
+                <div class="welcome-banner">
+
+                    <div class="welcome-content">
+
+                        <p id="welcomeDate"
+                           class="welcome-date"></p>
+
+                        <h2 id="welcomeTitle"></h2>
+
+                        <span class="welcome-tag">
+                            8 MAKES 1 TEAM ♡
+                        </span>
+
+                    </div>
+
+                    <div class="welcome-decoration">
+                        ♡
+                    </div>
+
+                </div>
+
+
+                <!-- 資訊卡片 -->
+
+                <div id="summaryGrid"
+                     class="summary-grid">
+                </div>
+
+
+                <!-- 快捷功能 -->
+
+                <section class="content-card quick-card">
+
+                    <div class="card-heading">
+
+                        <h3>快捷功能</h3>
+
+                    </div>
+
+                    <div class="quick-grid">
+
+                        <button class="quick-button"
+                                data-target="accounting">
+
+                            <span class="quick-icon"
+                                  data-icon="wallet"></span>
+
+                            <span>新增記帳</span>
+
+                        </button>
+
+                        <button class="quick-button"
+                                data-target="calendar">
+
+                            <span class="quick-icon"
+                                  data-icon="calendar"></span>
+
+                            <span>新增行程</span>
+
+                        </button>
+
+                        <button class="quick-button"
+                                data-target="merchandise">
+
+                            <span class="quick-icon"
+                                  data-icon="package"></span>
+
+                            <span>新增周邊</span>
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- 首頁下方資訊 -->
+
+                <div class="home-detail-grid">
+
+                    <!-- 近期行程 -->
+
+                    <section class="content-card">
+
+                        <div class="card-heading">
+
+                            <h3>近期行程</h3>
+
+                            <button class="link-button"
+                                    data-target="calendar">
+
+                                查看全部
+
+                            </button>
+
+                        </div>
+
+                        <div class="empty-state">
+
+                            <span class="empty-icon"
+                                  data-icon="calendar"></span>
+
+                            <p>近期行程將顯示在這裡</p>
+
+                            <small>
+                                行事曆功能尚待串接
+                            </small>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- 待處理事項 -->
+
+                    <section class="content-card">
+
+                        <div class="card-heading">
+
+                            <h3>待處理事項</h3>
+
+                        </div>
+
+                        <div class="empty-state">
+
+                            <span class="empty-icon"
+                                  data-icon="clipboard"></span>
+
+                            <p>待付款及待領取事項</p>
+
+                            <small>
+                                相關功能尚待串接
+                            </small>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+
+            
+            
+            <!-- ======================================
+                記帳管理
+            ======================================= -->
+
+            <section id="page-accounting"
+                    class="page-section"
+                    hidden>
+
+                <div class="content-card">
+
+                    <div class="card-heading">
+
+                        <h3 id="accountingTitle">個人記帳</h3>
+
+                        <button id="addExpenseButton"
+                                class="primary-button accounting-add"
+                                type="button">
+                            ＋ 新增帳目
+                        </button>
+
+                    </div>
+
+
+                    <!-- 個人收支總覽 -->
+
+                    <div id="personalAccountingSummary">
+
+                        <!-- 日期篩選 -->
+
+                        <div class="accounting-filter">
+
+                            <select id="expensePeriod"
+                                    aria-label="記帳日期範圍">
+
+                                <option value="month">本月</option>
+                                <option value="lastMonth">上個月</option>
+                                <option value="year">今年</option>
+                                <option value="all">全部紀錄</option>
+                                <option value="custom">指定月份</option>
+
+                            </select>
+
+                            <input type="month"
+                                id="expenseCustomMonth"
+                                aria-label="選擇月份"
+                                hidden>
+
+                        </div>
+
+
+                        <!-- 收支總覽卡片 -->
+
+                        <div class="accounting-summary">
+
+                            <div class="accounting-summary-grid">
+
+                                <div class="accounting-summary-item">
+
+                                    <p>總收入</p>
+
+                                    <strong id="incomeTotal"
+                                            class="amount-income">
+                                        —
+                                    </strong>
+
+                                </div>
+
+                                <div class="accounting-summary-item">
+
+                                    <p>總支出</p>
+
+                                    <strong id="expenseTotal"
+                                            class="amount-expense">
+                                        —
+                                    </strong>
+
+                                </div>
+
+                                <div class="accounting-summary-item">
+
+                                    <p>收支差額</p>
+
+                                    <strong id="netTotal">
+                                        —
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- 標籤切換 -->
+
+                    <div class="feature-tabs">
+
+                        <button class="feature-tab active"
+                                data-account-tab="records">
+                            帳目
+                        </button>
+
+                        <button id="balanceTab"
+                                class="feature-tab"
+                                data-account-tab="balance">
+                            結餘
+                        </button>
+
+                        <button class="feature-tab"
+                                data-account-tab="statistics">
+                            統計
+                        </button>
+
+                    </div>
+
+
+                    <!-- 個人帳目及統計 -->
+
+                    <div id="personalAccountingContent">
+
+                        <div id="expenseSearchArea"
+                            class="accounting-filter">
+
+                            <input type="search"
+                                id="expenseSearch"
+                                placeholder="搜尋帳目、分類或備註"
+                                aria-label="搜尋帳目">
+
+                            <select id="expenseTypeFilter"
+                                    aria-label="收支類型">
+
+                                <option value="all">全部類型</option>
+                                <option value="expense">支出</option>
+                                <option value="income">收入</option>
+
+                            </select>
+
+                        </div>
+
+                        <p id="expenseListMessage"
+                        class="auth-message"
+                        role="status"
+                        aria-live="polite">
+                        </p>
+
+                        <div id="expenseList"
+                            class="expense-list">
+                        </div>
+
+                        <div id="expenseStatistics"
+                            class="expense-statistics"
+                            hidden>
+                        </div>
+
+                    </div>
+
+
+                    <!-- 團體記帳預留區 -->
+
+                    <div id="accountingPlaceholder"
+                        class="group-accounting"
+                        hidden>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- 行事曆 -->
+
+            <section id="page-calendar"
+                     class="page-section"
+                     hidden>
+
+                <div class="content-card">
+
+                    <div class="card-heading">
+
+                        <h3 id="calendarTitle">
+                            個人行事曆
+                        </h3>
+
+                    </div>
+
+                    <div class="empty-state">
+
+                        <span class="empty-icon"
+                              data-icon="calendar"></span>
+
+                        <p>行事曆功能尚待製作</p>
+
+                        <small>
+                            支援個人及共同活動
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 周邊管理 -->
+
+            <section id="page-merchandise"
+                     class="page-section"
+                     hidden>
+
+                <div class="content-card">
+
+                    <div class="card-heading">
+
+                        <h3 id="merchandiseTitle">
+                            個人周邊
+                        </h3>
+
+                    </div>
+
+                    <div class="empty-state">
+
+                        <span class="empty-icon"
+                              data-icon="package"></span>
+
+                        <p>周邊管理功能尚待製作</p>
+
+                        <small>
+                            自購、代購、付款及領取紀錄
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            
+            <!-- ======================================
+                好友成員
+            ======================================= -->
+
+            <section id="page-friends"
+                    class="page-section"
+                    hidden>
+
+                <!-- 好友總覽 -->
+
+                <div class="content-card friends-overview">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>團購夥伴</h3>
+
+                            <p class="friends-description">
+                                8 MAKES 1 TEAM ♡
+                            </p>
+
+                        </div>
+
+                        <div class="friends-count">
+
+                            <span id="friendsCount">—</span>
+
+                            <small>位成員</small>
+
+                        </div>
+
+                    </div>
+
+                    <!-- 搜尋功能 -->
+
+                    <div class="friends-search">
+
+                        <span class="friends-search-icon">
+                            ⌕
+                        </span>
+
+                        <input type="search"
+                            id="friendsSearch"
+                            placeholder="搜尋好友綽號或自擔"
+                            autocomplete="off"
+                            aria-label="搜尋好友綽號或自擔">
+
+                    </div>
+
+                </div>
+
+
+                <!-- 載入及錯誤提示 -->
+
+                <p id="friendsMessage"
+                class="friends-message"
+                role="status">
+
+                    正在讀取好友資料...
+
+                </p>
+
+
+                <!-- 好友卡片 -->
+
+                <div id="friendsGrid"
+                    class="friends-grid">
+                </div>
+
+            </section>
+
+
+
+            <!-- 個人中心 -->
+
+            <section id="page-profile"
+                     class="page-section"
+                     hidden>
+
+                <div class="profile-grid">
+
+                    <section class="content-card">
+
+                        <div class="profile-overview">
+
+                            <div id="profileAvatar"
+                                 class="user-avatar large">
+                            </div>
+
+                            <h2 id="profileNickname"></h2>
+
+                            <p>ATINY ♡</p>
+
+                        </div>
+
+                        <div class="profile-detail">
+
+                            <span>個人代表色</span>
+
+                            <div class="profile-color">
+
+                                <span id="profileColorDot">
+                                </span>
+
+                                <strong id="profileColor">
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <div class="profile-detail bias-detail">
+
+                            <span>我的自擔</span>
+
+                            <div id="profileBias"
+                                 class="bias-tags">
+                            </div>
+
+                        </div>
+
+                        <button id="editProfileButton"
+                                class="primary-button"
+                                type="button">
+                            編輯個人資料
+                        </button>
+
+                        <button id="changePasswordButton"
+                                class="secondary-button"
+                                type="button">
+                            修改密碼
+                        </button>
+
+                        <button id="profileLogout"
+                                class="secondary-button">
+
+                            登出帳號
+
+                        </button>
+
+                    </section>
+
+
+                    <section class="content-card">
+
+                        <div class="card-heading">
+
+                            <h3>ATEEZ 成員喜愛排序</h3>
+
+                        </div>
+
+                        <div id="profileRanking"
+                             class="profile-ranking">
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+
+            <footer class="dashboard-footer">
+
+                梯子拉霸機 · 8 MAKES 1 TEAM ♡
+
+            </footer>
+
+        </main>
+
+
+        <!-- 手機底部導覽列 -->
+
+        <nav class="mobile-nav">
+
+            <button class="mobile-nav-item active"
+                    data-page="home">
+
+                <span data-icon="home"></span>
+                <small>首頁</small>
+
+            </button>
+
+            <button class="mobile-nav-item"
+                    data-page="accounting">
+
+                <span data-icon="wallet"></span>
+                <small>記帳</small>
+
+            </button>
+
+            <button class="mobile-nav-item"
+                    data-page="calendar">
+
+                <span data-icon="calendar"></span>
+                <small>行事曆</small>
+
+            </button>
+
+            <button class="mobile-nav-item"
+                    data-page="merchandise">
+
+                <span data-icon="package"></span>
+                <small>周邊</small>
+
+            </button>
+
+            <button class="mobile-nav-item"
+                    data-page="friends">
+
+                <span data-icon="users"></span>
+                <small>好友</small>
+
+            </button>
+
+            <button class="mobile-nav-item"
+                    data-page="profile">
+
+                <span data-icon="settings"></span>
+                <small>我的</small>
+
+            </button>
+
+        </nav>
+
+    </div>
+
+
+    <!-- ======================================
+        個人資料編輯視窗
+    ======================================= -->
+
+    <dialog id="editProfileDialog"
+            class="profile-dialog">
+
+        <div class="dialog-heading">
+
+            <h2>編輯個人資料</h2>
+
+            <button type="button"
+                    class="dialog-close"
+                    id="closeProfileDialog"
+                    aria-label="關閉">
+                ×
+            </button>
+
+        </div>
+
+        <form id="editProfileForm"
+            class="auth-form">
+
+            <!-- 頭像 -->
+
+            <div class="avatar-section">
+
+                <div id="editAvatarPreview"
+                    class="avatar-preview">
+                </div>
+
+                <label class="secondary-button"
+                    for="editAvatarInput">
+                    更換頭像
+                </label>
+
+                <input type="file"
+                    id="editAvatarInput"
+                    accept="image/jpeg,image/png,image/webp"
+                    hidden>
+
+                <button type="button"
+                        id="editRemoveAvatar"
+                        class="text-button">
+                    移除頭像
+                </button>
+
+            </div>
+
+            <!-- 綽號 -->
+
+            <div class="form-group">
+
+                <label for="editNickname">綽號</label>
+
+                <input id="editNickname"
+                    type="text"
+                    maxlength="30"
+                    required>
+
+                <small class="form-hint">
+                    綽號不可與其他使用者重複，
+                    修改後請使用新綽號登入。
+                </small>
+
+            </div>
+
+            <!-- 代表色 -->
+
+            <div class="form-group">
+
+                <label>個人代表色</label>
+
+                <div id="editColorPalette"
+                    class="color-palette">
+                </div>
+
+                <div class="custom-color">
+
+                    <label for="editCustomColor">
+                        自訂顏色
+                    </label>
+
+                    <input id="editCustomColor"
+                        type="color">
+
+                    <span id="editColorValue"></span>
+
+                </div>
+
+            </div>
+
+            <!-- 成員排序 -->
+
+            <div class="form-group">
+
+                <label>ATEEZ 成員喜愛排序</label>
+
+                <small class="form-hint">
+                    使用上下箭頭調整順序，
+                    點擊愛心選擇自擔，可複選。
+                </small>
+
+                <div id="editMemberRanking"
+                    class="member-ranking">
+                </div>
+
+                <p id="editBiasSummary"
+                class="bias-summary">
+                </p>
+
+            </div>
+
+            <p id="editProfileMessage"
+            class="auth-message"
+            role="status"
+            aria-live="polite"></p>
+
+            <div class="dialog-actions">
+
+                <button type="button"
+                        id="cancelProfileEdit"
+                        class="secondary-button">
+                    取消
+                </button>
+
+                <button type="submit"
+                        id="saveProfileButton"
+                        class="primary-button">
+                    儲存修改
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- ======================================
+        修改密碼視窗
+    ======================================= -->
+
+    <dialog id="passwordDialog"
+            class="profile-dialog password-dialog">
+
+        <div class="dialog-heading">
+
+            <h2>修改密碼</h2>
+
+            <button type="button"
+                    id="closePasswordDialog"
+                    class="dialog-close"
+                    aria-label="關閉">
+                ×
+            </button>
+
+        </div>
+
+        <form id="changePasswordForm"
+            class="auth-form">
+
+            <div class="form-group">
+
+                <label for="oldPassword">
+                    原本的密碼
+                </label>
+
+                <div class="password-field">
+
+                    <input id="oldPassword"
+                        type="password"
+                        autocomplete="current-password"
+                        required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            data-password-target="oldPassword">
+                        顯示
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="newPassword">
+                    新密碼
+                </label>
+
+                <div class="password-field">
+
+                    <input id="newPassword"
+                        type="password"
+                        minlength="6"
+                        autocomplete="new-password"
+                        required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            data-password-target="newPassword">
+                        顯示
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="confirmNewPassword">
+                    確認新密碼
+                </label>
+
+                <div class="password-field">
+
+                    <input id="confirmNewPassword"
+                        type="password"
+                        minlength="6"
+                        autocomplete="new-password"
+                        required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            data-password-target="confirmNewPassword">
+                        顯示
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p id="passwordMessage"
+            class="auth-message"
+            role="status"
+            aria-live="polite"></p>
+
+            <div class="dialog-actions">
+
+                <button type="button"
+                        id="cancelPasswordEdit"
+                        class="secondary-button">
+                    取消
+                </button>
+
+                <button type="submit"
+                        id="savePasswordButton"
+                        class="primary-button">
+                    確認修改
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- ======================================
+        新增／編輯個人帳目
+    ======================================= -->
+
+    <dialog id="expenseDialog"
+            class="profile-dialog expense-dialog">
+
+        <div class="dialog-heading">
+
+            <h2 id="expenseDialogTitle">新增帳目</h2>
+
+            <button id="closeExpenseDialog"
+                    class="dialog-close"
+                    type="button"
+                    aria-label="關閉">
+                ×
+            </button>
+
+        </div>
+
+        <form id="expenseForm"
+            class="auth-form">
+
+            <!-- 收支類型 -->
+
+            <div class="expense-type-switch">
+
+                <button type="button"
+                        class="expense-type-button active"
+                        data-expense-type="expense">
+                    支出
+                </button>
+
+                <button type="button"
+                        class="expense-type-button"
+                        data-expense-type="income">
+                    收入
+                </button>
+
+            </div>
+
+
+            <!-- ======================================
+                帳目圖示選擇器
+            ======================================= -->
+
+            <div class="form-group">
+
+                <label>帳目圖示</label>
+
+                <button type="button"
+                        id="expenseIconButton"
+                        class="expense-icon-selector"
+                        aria-expanded="false">
+
+                    <span id="selectedExpenseIcon"
+                        class="selected-expense-icon">
+                        💰
+                    </span>
+
+                    <span>選擇圖示</span>
+
+                    <span class="icon-selector-arrow">
+                        ▼
+                    </span>
+
+                </button>
+
+                <div id="expenseIconPicker"
+                    class="expense-icon-picker"
+                    hidden>
+
+                    <div id="expenseIconTabs"
+                        class="expense-icon-tabs">
+                    </div>
+
+                    <div id="expenseIconGrid"
+                        class="expense-icon-grid">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- 帳目名稱 -->
+
+            <div class="form-group">
+
+                <label for="expenseName">帳目名稱</label>
+
+                <input id="expenseName"
+                    type="text"
+                    maxlength="100"
+                    placeholder="例如：友榮小卡"
+                    required>
+
+            </div>
+
+            <!-- 日期及分類 -->
+
+            <div class="expense-form-grid">
+
+                <div class="form-group">
+
+                    <label for="expenseDate">日期</label>
+
+                    <input type="date"
+                        id="expenseDate"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="expenseCategory">分類</label>
+
+                    <select id="expenseCategory"
+                            required>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div id="customCategoryGroup"
+                class="form-group"
+                hidden>
+
+                <label for="customExpenseCategory">
+                    自訂分類名稱
+                </label>
+
+                <input id="customExpenseCategory"
+                    type="text"
+                    maxlength="30"
+                    placeholder="輸入新分類">
+
+            </div>
+
+
+            <!-- 金額 -->
+
+            <div class="form-group">
+
+                <label for="expenseAmount">金額</label>
+
+                <div class="expense-amount-input">
+
+                    <span>$</span>
+
+                    <input id="expenseAmount"
+                        type="number"
+                        min="0.01"
+                        max="1000000000"
+                        step="0.01"
+                        inputmode="decimal"
+                        placeholder="0"
+                        required>
+
+                </div>
+
+            </div>
+
+            <!-- 固定使用新台幣，不顯示幣別及匯率 -->
+
+            <input type="hidden"
+                id="expenseCurrency"
+                value="TWD">
+
+            <div id="exchangeRateGroup" hidden>
+
+                <input type="hidden"
+                    id="expenseExchangeRate"
+                    value="1">
+
+            </div>
+
+            <span id="convertedAmount" hidden></span>
+
+            <!-- 圖片附件 -->
+
+            <div class="form-group">
+
+                <label>圖片附件（選填）</label>
+
+                <label for="expenseImageInput"
+                    class="expense-upload-area">
+
+                    <span class="upload-plus">＋</span>
+
+                    <strong>上傳圖片</strong>
+
+                    <small>收據、訂單或購買截圖</small>
+
+                </label>
+
+                <input type="file"
+                    id="expenseImageInput"
+                    accept="image/jpeg,image/png,image/webp"
+                    multiple
+                    hidden>
+
+                <small id="expenseImageCount"
+                    class="form-hint">
+                    已選擇 0 / 3 張圖片
+                </small>
+
+                <div id="expenseImagePreview"
+                    class="expense-image-grid">
+                </div>
+
+            </div>
+
+            <!-- 備註 -->
+
+            <div class="form-group">
+
+                <label for="expenseNote">備註（選填）</label>
+
+                <textarea id="expenseNote"
+                        rows="4"
+                        maxlength="2000"
+                        placeholder="記錄商品明細、購買資訊或其他事項…"></textarea>
+
+            </div>
+
+            <p id="expenseFormMessage"
+            class="auth-message"
+            role="status"
+            aria-live="polite">
+            </p>
+
+            <!-- 儲存及取消 -->
+
+            <div class="dialog-actions">
+
+                <button type="button"
+                        id="cancelExpenseButton"
+                        class="secondary-button">
+                    取消
+                </button>
+
+                <button type="submit"
+                        id="saveExpenseButton"
+                        class="primary-button">
+                    儲存帳目
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- ======================================
+        帳目詳細資訊
+    ======================================= -->
+
+    <dialog id="expenseDetailDialog"
+            class="profile-dialog expense-dialog">
+
+        <div class="dialog-heading">
+
+            <h2>帳目詳細資訊</h2>
+
+            <button id="closeExpenseDetail"
+                    type="button"
+                    class="dialog-close"
+                    aria-label="關閉">
+                ×
+            </button>
+
+        </div>
+
+        <div id="expenseDetailContent"></div>
+
+        <p id="expenseDetailMessage"
+        class="auth-message"
+        role="status"></p>
+
+        <div class="dialog-actions">
+
+            <button id="deleteExpenseButton"
+                    type="button"
+                    class="secondary-button delete-expense">
+                刪除帳目
+            </button>
+
+            <button id="editExpenseButton"
+                    type="button"
+                    class="primary-button">
+                編輯帳目
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <script type="module"
+            src="js/dashboard.js">
+    </script>
+
+</body>
+</html>
