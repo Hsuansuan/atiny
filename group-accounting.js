@@ -1331,10 +1331,10 @@ function renderGroupRecords(root) {
 
             button.append(icon, info, amount);
 
-            button.addEventListener(
-                "click",
-                () => openGroupDetail(record.id)
-            );
+            button.addEventListener("click", () => {
+                console.log("已點擊團體帳目", record.id);
+                openGroupDetail(record.id);
+            });
 
             list.appendChild(button);
 
@@ -3092,6 +3092,7 @@ function openGroupDetail(id) {
     $("groupDeleteButton").hidden = false;
     $("groupEditButton").hidden = false;
     $("groupDetailDialog").showModal();
+    console.log("帳目詳細視窗已開啟");
 
 }
 
