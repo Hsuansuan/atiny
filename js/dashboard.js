@@ -620,7 +620,7 @@ function renderHome() {
             personalSummary
         ) {
 
-            value = "NT$ " +
+            value = "$ " +
 
                 (personalSummary.expense / 100)
 

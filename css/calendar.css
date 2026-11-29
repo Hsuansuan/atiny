@@ -710,3 +710,185 @@
     }
 
 }
+
+
+/* ==========================================
+   團體行事曆參與成員
+========================================== */
+
+.calendar-participants-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.calendar-participants-heading label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#calendarParticipantsCount {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.calendar-participants-box {
+    padding: 15px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+#calendarSelectAll {
+    display: block;
+    width: auto;
+    margin-left: auto;
+    margin-bottom: 12px;
+    padding: 8px 15px;
+    font-size: 12px;
+}
+
+#calendarParticipantsList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.calendar-participant-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 12px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    cursor: pointer;
+}
+
+.calendar-participant-row:hover {
+    border-color: var(--accent);
+}
+
+.calendar-participant-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    min-height: 0;
+    flex-shrink: 0;
+
+    padding: 0;
+    margin: 0;
+
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.calendar-participant-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    overflow: hidden;
+    border-radius: 50%;
+
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.calendar-participant-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.calendar-participant-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.calendar-participant-dot {
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+}
+
+
+/* ==========================================
+   活動參與成員標籤
+========================================== */
+
+.calendar-participant-chips {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 6px;
+    min-width: 0;
+}
+
+.calendar-participant-chip {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 5px;
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    color: var(--text-primary);
+
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.calendar-participant-chip
+.calendar-participant-dot {
+    width: 6px;
+    height: 6px;
+}
+
+
+/* ==========================================
+   手機版
+========================================== */
+
+@media (max-width: 767px) {
+
+    .calendar-participants-box {
+        padding: 10px;
+    }
+
+    .calendar-participant-row {
+        padding: 9px;
+        gap: 9px;
+    }
+
+    .calendar-participant-avatar {
+        width: 30px;
+        height: 30px;
+    }
+
+    .calendar-participant-name {
+        font-size: 13px;
+    }
+
+    .calendar-participant-chip {
+        font-size: 10px;
+        padding: 4px 7px;
+    }
+
+}

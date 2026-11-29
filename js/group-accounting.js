@@ -470,7 +470,7 @@ function calculateShares() {
         )
     ) {
 
-        throw new Error("請輸入有效的指定金額");
+        throw new Error("請輸入有效的金額");
 
     }
 
@@ -484,7 +484,7 @@ function calculateShares() {
 
             throw new Error(
 
-                "指定金額合計必須等於總金額，目前為 " +
+                "自訂金額合計必須等於總金額，目前為 " +
 
                 money(fixedTotal)
 
@@ -770,11 +770,9 @@ function totalsFor(list) {
 
 }
 
-
 // ==========================================
 // 計算團體成員結餘
 // ==========================================
-
 
 export function getGroupBalances() {
 
@@ -786,46 +784,47 @@ export function getGroupBalances() {
 
     });
 
+    console.log("===== 成員結餘計算開始 =====");
 
-    // ======================================
-    // 計算團體收入及支出
-    // ======================================
+    console.log("全部帳目筆數：", groupRecords.length);
 
     groupRecords.forEach(record => {
 
         const direction =
-            record.type === "expense"
+            record.type === "expense" ? 1 : -1;
 
-                ? 1
+        console.log("帳目名稱：", record.name);
 
-                : -1;
+        console.log("帳目日期：", record.date);
 
-        Object.entries(record.payers)
+        console.log("付款人：", record.payers);
+
+        console.log("分帳明細：", record.shares);
+
+
+        // 計算付款金額
+
+        Object.entries(record.payers || {})
             .forEach(([uid, cents]) => {
 
                 balances.set(
-
                     uid,
-
-                    (balances.get(uid) || 0) +
-
-                    cents * direction
-
+                    (balances.get(uid) || 0)
+                    + Number(cents) * direction
                 );
 
             });
 
-        Object.entries(record.shares)
+
+        // 扣除分攤金額
+
+        Object.entries(record.shares || {})
             .forEach(([uid, cents]) => {
 
                 balances.set(
-
                     uid,
-
-                    (balances.get(uid) || 0) -
-
-                    cents * direction
-
+                    (balances.get(uid) || 0)
+                    - Number(cents) * direction
                 );
 
             });
@@ -833,31 +832,29 @@ export function getGroupBalances() {
     });
 
 
-    // ======================================
-    // 加入已確認的還款紀錄
-    // ======================================
+    // 顯示最終計算結果
 
-    const adjustments =
-        getSettlementAdjustments();
+    console.table(
 
-    Object.entries(adjustments)
-        .forEach(([uid, cents]) => {
+        [...balances.entries()].map(([uid, cents]) => ({
 
-            balances.set(
+            成員: memberName(uid),
 
-                uid,
+            UID: uid,
 
-                (balances.get(uid) || 0) +
+            結餘: cents / 100
 
-                cents
+        }))
 
-            );
+    );
 
-        });
+    console.log("===== 成員結餘計算結束 =====");
 
     return Object.fromEntries(balances);
 
 }
+
+
 
 // ==========================================
 // 首頁資料連動
@@ -1606,9 +1603,7 @@ function createDialogs() {
 
                 <select id="groupSplitMethod">
                     <option value="equal">平均分帳</option>
-                    <option value="weight">依份數分帳</option>
-                    <option value="fixed">指定金額</option>
-                    <option value="mixed">固定金額＋份數分攤</option>
+                    <option value="fixed">自訂金額</option>
                 </select>
 
                 <div id="groupSplitFields"></div>
@@ -1778,7 +1773,13 @@ export function openGroupExpenseEditor(record = null) {
 
             : "💰",
 
-        method: record?.splitMethod || "equal",
+        method: record
+            ? (
+                record.splitMethod === "equal"
+                    ? "equal"
+                    : "fixed"
+            )
+            : "equal",
 
         payers: record
 
@@ -1806,23 +1807,19 @@ export function openGroupExpenseEditor(record = null) {
 
             : {},
 
-        fixed: record?.splitSettings?.fixed
+        fixed: record
 
-            ? { ...record.splitSettings.fixed }
+            ? Object.fromEntries(
 
-            : record?.splitMethod === "fixed"
+                Object.entries(record.shares)
+                    .map(([uid, cents]) => [
+                        uid,
+                        String(cents / 100)
+                    ])
 
-                ? Object.fromEntries(
+            )
 
-                    Object.entries(record.shares)
-                        .map(([uid, cents]) => [
-                            uid,
-                            String(cents / 100)
-                        ])
-
-                )
-
-                : {},
+            : {},
 
         weights: {
             ...(record?.splitSettings?.weights || {})
@@ -2214,31 +2211,19 @@ function renderMembers() {
 // 分帳設定輸入欄位
 // ==========================================
 
+
 function renderSplitFields() {
 
     const root = $("groupSplitFields");
 
     root.replaceChildren();
 
+    // 平均分帳不需要手動輸入金額
+
     if (draft.method === "equal") return;
 
-    if (draft.method === "mixed") {
 
-        root.appendChild(
-
-            element(
-
-                "p",
-
-                "group-payment-message",
-
-                "先輸入各自固定金額，剩餘金額再依右側份數分配。"
-
-            )
-
-        );
-
-    }
+    // 自訂金額
 
     draft.participants.forEach(uid => {
 
@@ -2246,101 +2231,86 @@ function renderSplitFields() {
 
             "div",
 
-            "group-split-row" +
-
-            (
-                draft.method === "mixed"
-                    ? " mixed"
-                    : ""
-            )
+            "group-split-row"
 
         );
 
-        row.appendChild(
 
-            element("span", "", memberName(uid))
+        // 成員頭貼
+
+        const avatar = memberAvatar(uid);
+
+
+        // 成員名稱
+
+        const name = element(
+
+            "span",
+
+            "group-member-name",
+
+            memberName(uid)
 
         );
 
-        if (
 
-            draft.method === "fixed" ||
+        // 金額輸入框
 
-            draft.method === "mixed"
+        const input = element(
 
-        ) {
+            "input",
 
-            const input = element("input");
+            "group-small-input"
 
-            input.type = "number";
+        );
 
-            input.min = "0";
+        input.type = "number";
 
-            input.step = "0.01";
+        input.min = "0";
 
-            input.placeholder = "金額";
+        input.step = "0.01";
 
-            input.setAttribute(
-                "aria-label",
-                memberName(uid) + " 指定金額"
-            );
+        input.inputMode = "decimal";
 
-            input.value = draft.fixed[uid] ?? "0";
+        input.placeholder = "金額";
 
-            input.oninput = () => {
+        input.setAttribute(
 
-                draft.fixed[uid] = input.value;
+            "aria-label",
 
-                updatePreview();
+            memberName(uid) + " 自訂金額"
 
-            };
+        );
 
-            row.appendChild(input);
+        input.value = draft.fixed[uid] ?? "0";
 
-        }
+        input.oninput = () => {
 
-        if (
+            draft.fixed[uid] = input.value;
 
-            draft.method === "weight" ||
+            updatePreview();
 
-            draft.method === "mixed"
+        };
 
-        ) {
 
-            const input = element("input");
+        // 排列頭貼、人名及金額
 
-            input.type = "number";
+        row.append(
 
-            input.min = "1";
+            avatar,
 
-            input.max = "1000";
+            name,
 
-            input.step = "1";
+            input
 
-            input.setAttribute(
-                "aria-label",
-                memberName(uid) + " 分帳份數"
-            );
-
-            input.value = draft.weights[uid] || "1";
-
-            input.oninput = () => {
-
-                draft.weights[uid] = input.value;
-
-                updatePreview();
-
-            };
-
-            row.appendChild(input);
-
-        }
+        );
 
         root.appendChild(row);
 
     });
 
 }
+
 
 
 // ==========================================
@@ -3002,11 +2972,7 @@ function openGroupDetail(id) {
 
             equal: "平均分帳",
 
-            weight: "依份數分帳",
-
-            fixed: "指定金額",
-
-            mixed: "混合分帳"
+            fixed: "自訂金額",
 
         }[record.splitMethod] || "平均分帳"
 
@@ -3021,8 +2987,8 @@ function openGroupDetail(id) {
             "",
 
             record.type === "income"
-                ? "實際收款人"
-                : "實際付款人"
+                ? "收款人"
+                : "付款人"
 
         )
 

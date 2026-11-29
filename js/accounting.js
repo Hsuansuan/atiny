@@ -151,7 +151,7 @@ function localDate(date = new Date()) {
 
 function formatMoney(cents) {
 
-    return "NT$ " + (
+    return "$ " + (
         cents / 100
     ).toLocaleString("zh-TW", {
 

@@ -100,6 +100,8 @@ let selectedDate = localDate();
 
 let selectedIcon = "📅";
 
+let selectedParticipants = [];
+
 let editingId = null;
 
 let detailRecord = null;
@@ -1082,6 +1084,12 @@ function createEventCard(record, mode) {
 
         info.appendChild(member);
 
+        info.appendChild(
+
+            createParticipantChips(record)
+
+        );
+
     }
 
     button.append(
@@ -1460,6 +1468,37 @@ function createDialogs() {
 
             </div>
 
+            <!-- 團體活動參與成員 -->
+
+            <div id="calendarParticipantsSection"
+                class="calendar-field"
+                hidden>
+
+                <div class="calendar-participants-heading">
+
+                    <label>參與成員</label>
+
+                    <span id="calendarParticipantsCount">
+                        已選擇 0 人
+                    </span>
+
+                </div>
+
+                <div class="calendar-participants-box">
+
+                    <button type="button"
+                            id="calendarSelectAll"
+                            class="secondary-button">
+                        全選
+                    </button>
+
+                    <div id="calendarParticipantsList">
+                    </div>
+
+                </div>
+
+            </div>
+
             <div class="calendar-field">
 
                 <label for="calendarLocation">
@@ -1763,6 +1802,311 @@ function updateAllDay() {
 
 
 // ==========================================
+// 團體活動參與成員
+// ==========================================
+
+function createParticipantAvatar(uid) {
+
+    const friend = getMember(uid);
+
+    const avatar = element(
+        "div",
+        "calendar-participant-avatar"
+    );
+
+    const color = validColor(friend?.color)
+
+        ? friend.color
+
+        : "#AA93CB";
+
+    avatar.style.backgroundColor =
+        color + "40";
+
+    const fallback =
+        Array.from(memberName(uid))[0] || "?";
+
+    if (
+        friend?.avatar &&
+        /^data:image\/(jpeg|png|webp);base64,/.test(
+            friend.avatar
+        )
+    ) {
+
+        const image = element("img");
+
+        image.src = friend.avatar;
+
+        image.alt = memberName(uid);
+
+        image.onerror = () => {
+
+            avatar.replaceChildren();
+
+            avatar.textContent = fallback;
+
+        };
+
+        avatar.appendChild(image);
+
+    } else {
+
+        avatar.textContent = fallback;
+
+    }
+
+    return avatar;
+
+}
+
+
+// 取得可選擇的成員
+
+function getAvailableParticipantIds() {
+
+    return [...new Set([
+
+        ...getFriends().map(friend => friend.uid),
+
+        ...selectedParticipants
+
+    ])];
+
+}
+
+
+// 更新參與人數
+
+function updateParticipantsCount() {
+
+    $("calendarParticipantsCount").textContent =
+
+        `已選擇 ${selectedParticipants.length} 人`;
+
+    const ids = getAvailableParticipantIds();
+
+    $("calendarSelectAll").textContent =
+
+        ids.length > 0 &&
+        ids.every(uid =>
+            selectedParticipants.includes(uid)
+        )
+
+            ? "取消全選"
+
+            : "全選";
+
+}
+
+
+// 顯示參與成員選擇器
+
+function renderParticipants() {
+
+    const section =
+        $("calendarParticipantsSection");
+
+    section.hidden = formMode !== "group";
+
+    const root = $("calendarParticipantsList");
+
+    root.replaceChildren();
+
+    if (formMode !== "group") return;
+
+    getAvailableParticipantIds().forEach(uid => {
+
+        const friend = getMember(uid);
+
+        const row = element(
+            "label",
+            "calendar-participant-row"
+        );
+
+        const checkbox = element("input");
+
+        checkbox.type = "checkbox";
+
+        checkbox.checked =
+            selectedParticipants.includes(uid);
+
+        checkbox.onchange = () => {
+
+            selectedParticipants = checkbox.checked
+
+                ? [...new Set([
+                    ...selectedParticipants,
+                    uid
+                ])]
+
+                : selectedParticipants.filter(
+                    id => id !== uid
+                );
+
+            updateParticipantsCount();
+
+        };
+
+        const avatar =
+            createParticipantAvatar(uid);
+
+        const name = element(
+
+            "span",
+
+            "calendar-participant-name",
+
+            memberName(uid) +
+
+                (uid === activeUid ? "（自己）" : "")
+
+        );
+
+        const dot = element(
+
+            "span",
+
+            "calendar-participant-dot"
+
+        );
+
+        dot.style.backgroundColor =
+
+            validColor(friend?.color)
+
+                ? friend.color
+
+                : "#AA93CB";
+
+        row.append(
+            checkbox,
+            avatar,
+            name,
+            dot
+        );
+
+        root.appendChild(row);
+
+    });
+
+    updateParticipantsCount();
+
+}
+
+
+// ==========================================
+// 顯示已參與活動的成員
+// ==========================================
+
+function createParticipantChips(record) {
+
+    const root = element(
+
+        "div",
+
+        "calendar-participant-chips"
+
+    );
+
+    if (!Array.isArray(record.participants)) {
+
+        root.appendChild(
+
+            element(
+                "span",
+                "calendar-event-meta",
+                "尚未設定參與成員"
+            )
+
+        );
+
+        return root;
+
+    }
+
+    if (!record.participants.length) {
+
+        root.appendChild(
+
+            element(
+                "span",
+                "calendar-event-meta",
+                "目前沒有參與成員"
+            )
+
+        );
+
+        return root;
+
+    }
+
+    record.participants.forEach(uid => {
+
+        const friend = getMember(uid);
+
+        const color = validColor(friend?.color)
+
+            ? friend.color
+
+            : "#AA93CB";
+
+        const chip = element(
+
+            "span",
+
+            "calendar-participant-chip"
+
+        );
+
+        chip.style.backgroundColor =
+            color + "26";
+
+        const dot = element(
+
+            "span",
+
+            "calendar-participant-dot"
+
+        );
+
+        dot.style.backgroundColor = color;
+
+        chip.append(
+
+            dot,
+
+            element(
+                "span",
+                "",
+                memberName(uid)
+            )
+
+        );
+
+        root.appendChild(chip);
+
+    });
+
+    root.appendChild(
+
+        element(
+
+            "span",
+
+            "calendar-event-meta",
+
+            `共 ${record.participants.length} 人`
+
+        )
+
+    );
+
+    return root;
+
+}
+
+
+// ==========================================
 // 開啟新增或編輯活動
 // ==========================================
 
@@ -1796,6 +2140,26 @@ export function openCalendarEditor(
     editingId = record?.id || null;
 
     selectedIcon = record?.icon || "📅";
+
+    selectedParticipants =
+
+        mode === "group"
+
+            ? (
+
+                Array.isArray(record?.participants)
+
+                    ? [...record.participants]
+
+                    : record
+
+                        ? []
+
+                        : [activeUid]
+
+            )
+
+            : [];
 
     $("calendarEventForm").reset();
 
@@ -1858,6 +2222,8 @@ export function openCalendarEditor(
     renderIconPicker();
 
     updateAllDay();
+
+    renderParticipants();
 
     $("calendarEventDialog").showModal();
 
@@ -2021,6 +2387,14 @@ function getFormData() {
         url,
 
         note,
+
+        ...(formMode === "group"
+
+            ? {
+                participants: [...selectedParticipants]
+            }
+
+            : {}),
 
         updatedBy: formUid,
 
@@ -2299,6 +2673,27 @@ function openEventDetail(record, mode) {
     addRow("備註", record.note);
 
     if (mode === "group") {
+        const participantsRow = element(
+
+            "div",
+
+            "calendar-detail-row"
+
+        );
+
+        participantsRow.append(
+
+            element(
+                "span",
+                "calendar-detail-label",
+                "參與成員"
+            ),
+
+            createParticipantChips(record)
+
+        );
+
+        root.appendChild(participantsRow);
 
         addRow(
 
@@ -2651,6 +3046,34 @@ export function initCalendar(options = {}) {
     getProfile = options.getProfile || getProfile;
 
     createDialogs();
+
+    // 全選／取消全選參與成員
+
+    $("calendarSelectAll").onclick = () => {
+
+        if (busy || formMode !== "group") return;
+
+        const ids = getAvailableParticipantIds();
+
+        const allSelected =
+
+            ids.length > 0 &&
+
+            ids.every(uid =>
+                selectedParticipants.includes(uid)
+            );
+
+        selectedParticipants =
+
+            allSelected
+
+                ? []
+
+                : [...ids];
+
+        renderParticipants();
+
+    };
 
     $("addCalendarEvent").onclick = () => {
 
